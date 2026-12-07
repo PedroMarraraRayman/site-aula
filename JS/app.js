@@ -14,7 +14,7 @@ if (hora < 12) {
 const frases = [
     "Primeiro o mundo, depois o Ricardo",
     "The Zombies are Coming",
-    "RAYMAN É AMANHÃ CARAMBA!!!",
+    "RAYMAN LEGENDS RETOLD JOGO DO ANO!!!",
     "Eu tenho o High Ground",
     "Você está aí?"
 ]
@@ -70,4 +70,30 @@ const cardapioSecreto = document.getElementById('cardapio-secreto')
 botaoSecreto.addEventListener("click", function() {
     // Adiciona e remove a classe escondido a div
     cardapioSecreto.classList.toggle("escondido")
+})
+/*Trocar imagens*/
+const fotoBebida = document.getElementById("foto-bebida")
+const botoesBebida = document.querySelectorAll(".btn-bebida")
+
+console.log(fotoBebida)
+console.log(botoesBebida)
+
+botoesBebida.forEach(function(botaoClicado) {
+        botaoClicado.addEventListener("click", function() {
+        console.log(botaoClicado)
+        const novaFoto = botaoClicado.getAttribute("data-foto")
+        const novaDescricao = botaoClicado.getAttribute("data-descricao")
+        console.log(novaFoto)
+        console.log(novaDescricao)
+
+        fotoBebida.setAttribute("src", novaFoto) 
+        fotoBebida.setAttribute("alt", novaDescricao)   
+
+        botoesBebida.forEach(function (outroBotao){
+            outroBotao.classList.remove("ativo")
+        })
+        
+        botaoClicado.classList.add("ativo")
+    }
+)
 })
