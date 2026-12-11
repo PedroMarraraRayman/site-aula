@@ -97,3 +97,52 @@ botoesBebida.forEach(function(botaoClicado) {
     }
 )
 })
+
+/*
+06 - Formulário aí, de pedido aí, online aí
+*/
+
+const formPedido = document.getElementById("form-pedido")
+const campoItem = document.getElementById("item-pedido")
+const listaPedido = document.getElementById("lista-pedido")
+const totalPedido = document.getElementById("total-pedido")
+
+function atualizarTotal(){
+    const quantidade = listaPedido.children.length
+
+    if (quantidade === 0) {
+        totalPedido.textContent = "Seu pedido está vazio"
+    } else {
+        totalPedido.textContent = "Itens no pedido: " + quantidade
+    }
+}
+
+formPedido.addEventListener("submit", function (event){
+    event.preventDefault()
+
+    const textoDigitado = campoItem.value
+    if (textoDigitado === ""){
+        campoItem.focus()
+        return
+    }
+
+    const item = document.createElement("li")
+    item.textContent = textoDigitado
+
+    const botaoRemover = document.createElement("button")
+    botaoRemover.type = "button"
+    botaoRemover.className = "btn-remover"
+    botaoRemover.innerHTML = '<i class="bi bi-x-lg"></i>'
+    item.appendChild(botaoRemover)
+
+    botaoRemover.addEventListener("click", function (){
+        item.remove()
+        atualizarTotal()
+    })
+
+    listaPedido.appendChild(item)   
+
+    campoItem.value = ""
+    campoItem.focus()
+    atualizarTotal();
+})
